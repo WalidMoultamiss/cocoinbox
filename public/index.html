@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TempMail Inbox</title>
+  <script defer src="script.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 40px 20px;
+    }
+
+    header {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 25px;
+    }
+
+    .email-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.1);
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 15px 25px;
+      font-size: 1.1rem;
+      color: #f3f4f6;
+      backdrop-filter: blur(10px);
+      gap: 10px;
+      margin-bottom: 30px;
+      transition: all 0.3s ease;
+    }
+
+    .email-box button {
+      background: #22c55e;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .email-box button:hover {
+      background: #16a34a;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 850px;
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      color: #111827;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      overflow-y: auto;
+      height: 60vh;
+    }
+
+    .email {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 15px 0;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .email:hover {
+      background-color: #f9fafb;
+    }
+
+    .subject {
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    .meta {
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+
+    .body {
+      display: none;
+      margin-top: 10px;
+      padding: 10px;
+      background: #f3f4f6;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: #374151;
+      white-space: pre-line;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 2rem;
+      color: #6b7280;
+    }
+
+    footer {
+      margin-top: 25px;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.85rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .email {
+      animation: fadeIn 0.3s ease forwards;
+    }
+  </style>
+</head>
+<body>
+  <header>📬 Temporary Email Inbox</header>
+
+  <div class="email-box">
+    <span id="emailAddress">cocoinbox@temmail.me</span>
+    <button id="copyBtn">Copy</button>
+  </div>
+
+  <div class="container" id="emailContainer">
+    <div class="loading">Loading emails...</div>
+  </div>
+
+  <!-- <footer>Auto-refreshing every 5 seconds ⟳</footer> -->
+</body>
+</html>
